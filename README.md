@@ -172,6 +172,20 @@ tests/
 Screenshots of each stage are written to `.artifacts/`.
 Set `CHROME_PATH=/path/to/chrome` if Chrome is not in the default macOS location.
 
+### Animation performance measurement
+
+The machine has a reproducible resource harness. It measures the complete draw window (click → lever/reels → eject → 1.2 s settle tail):
+
+```bash
+# serve first: python3 scripts/serve.py 8080
+npm run measure -- --runs 8
+npm run measure -- --runs 5 --mobile
+```
+
+It records Chrome renderer/GPU/browser CPU time, main-thread task/script/style timings, rAF frame pacing, long tasks and Long Animation Frames, JS heap, DOM counters, Chrome RSS and the idle baseline after a warm-up. Raw JSON and a Markdown report are written to `.artifacts/performance-*.{json,md}` (ignored by git).
+
+Reference run on Apple M4 / Chrome 148 / 1440 × 900 at DPR 2, after one warm-up: eight draws at ~60 FPS, median **2.6 CPU-seconds per 5.1-second window** (≈0.6 CPU-s marginal above the page's idle baseline), **~3.3 MB JS heap peak**, and no long tasks after warm-up. Your numbers will vary with display scale, Chrome build and background load.
+
 ---
 
 ## Craft notes
