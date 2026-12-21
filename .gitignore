@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Generated test artifacts (recreate with `npm test`)
+.artifacts/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# macOS / editors
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,18 @@
+{
+  "name": "the-requirements-draw",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "EquipLend bilingual defence question machine \u2014 40 English/Russian questions from the Assignment 1 Excel bank, with scratch hints and model answers.",
+  "scripts": {
+    "import": "python3 scripts/import-xlsx.py",
+    "build": "node scripts/build.mjs",
+    "validate": "node scripts/validate-questions.mjs",
+    "export": "node scripts/export-bank.mjs",
+    "test": "node tests/verify.mjs",
+    "serve": "python3 scripts/serve.py"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

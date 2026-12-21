@@ -1,0 +1,549 @@
+/* ============================================================
+   Responsive + motion preferences
+   ============================================================ */
+
+@media (max-width: 980px) {
+  .footer {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    row-gap: 7px;
+  }
+
+  .footer__left,
+  .footer__right {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand__name {
+    display: none;
+  }
+
+  .brand__eyebrow {
+    font-size: 8px;
+    letter-spacing: .2em;
+  }
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding: 13px 14px 12px;
+  }
+
+  .brand__name {
+    font-size: 13px;
+  }
+
+  .brand__eyebrow {
+    font-size: 8px;
+    letter-spacing: .22em;
+  }
+
+  .brand__crest {
+    width: 34px;
+    height: 34px;
+  }
+
+  .topbar__actions {
+    gap: 6px;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .masthead {
+    margin-top: 14px;
+  }
+
+  .masthead__eyebrow {
+    gap: 9px;
+    margin-bottom: 11px;
+    font-size: 8px;
+    letter-spacing: .24em;
+  }
+
+  .masthead__title {
+    font-size: clamp(31px, 9vw, 42px);
+    line-height: 1;
+  }
+
+  .masthead__sub {
+    margin-top: 11px;
+    font-size: 8px;
+    letter-spacing: .26em;
+  }
+
+  .machine-stage {
+    --mw: min(76vw, 316px);
+    --lever-overhang: 36px;
+    margin-top: 20px;
+  }
+
+  .cabinet {
+    padding: 13px 14px 15px;
+    border-radius: 58px 58px 21px 21px / 78px 78px 21px 21px;
+  }
+
+  .marquee {
+    padding-bottom: 11px;
+  }
+
+  .marquee__title {
+    font-size: clamp(21px, 6.2vw, 25px);
+  }
+
+  .console {
+    padding: 12px 3px 10px;
+  }
+
+  .lowercab {
+    padding: 9px;
+    border-radius: 16px;
+  }
+
+  .lowercab__frame {
+    padding: 13px 10px 14px;
+    gap: 12px;
+  }
+
+  .lever {
+    right: calc(var(--lever-overhang) * -1 + 5px);
+    width: 46px;
+  }
+
+  .lever__hint {
+    display: none;
+  }
+
+  .lever__mount {
+    left: 1px;
+    width: 39px;
+  }
+
+  .machine-caption {
+    margin-top: 21px;
+    gap: 9px;
+  }
+
+  .machine-caption__prompt {
+    font-size: 8px;
+    letter-spacing: .15em;
+  }
+
+  .deck {
+    font-size: 7px;
+  }
+
+  .deck__track {
+    width: 100px;
+  }
+
+  .footer {
+    margin-top: 16px;
+    padding-top: 11px;
+    font-size: 8px;
+    letter-spacing: .09em;
+  }
+
+  .footer__keys {
+    display: none;
+  }
+
+  .footer__touch {
+    display: inline;
+    letter-spacing: .14em;
+  }
+
+  .overlay {
+    padding: 9px;
+    perspective: 1500px;
+  }
+
+  .overlay__close {
+    top: 15px;
+    right: 15px;
+    width: 36px;
+    height: 36px;
+    background: rgba(247, 238, 221, .94);
+    border-color: rgba(124, 7, 19, .22);
+    color: #7c0713;
+    box-shadow: 0 4px 16px rgba(46, 24, 6, .2);
+    mix-blend-mode: normal;
+  }
+
+  .overlay__close:hover {
+    transform: none;
+  }
+
+  .card-meta {
+    padding-right: 32px;
+  }
+
+  .card-shell {
+    width: 100%;
+    height: calc(100svh - 18px);
+    max-height: none;
+  }
+
+  .face {
+    border-radius: 13px;
+  }
+
+  .face__frame {
+    inset: 8px;
+  }
+
+  .face__frame::before {
+    inset: 3px;
+  }
+
+  .face__scroll {
+    padding: 23px 20px 14px;
+  }
+
+  .badge {
+    padding: 5px 9px 5px 8px;
+    font-size: 7.5px;
+    letter-spacing: .09em;
+    gap: 6px;
+  }
+
+  .badge .icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .card-serial {
+    padding: 2px 5px;
+    font-size: 7.5px;
+    letter-spacing: .08em;
+  }
+
+  .card-subline {
+    margin-top: 12px;
+    gap: 8px;
+  }
+
+  .card-theme {
+    font-size: 10.5px;
+    line-height: 1.35;
+  }
+
+  .bilingual-tag {
+    padding: 3px 6px;
+    font-size: 5.5px;
+    letter-spacing: .08em;
+  }
+
+  .question-block {
+    margin-top: 11px;
+  }
+
+  .question-lang {
+    gap: 5px;
+  }
+
+  .question-lang + .question-lang {
+    margin-top: 9px;
+    padding-top: 9px;
+  }
+
+  .lang-label {
+    font-size: 6px;
+  }
+
+  .question {
+    font-size: 20px;
+    line-height: 1.34;
+  }
+
+  .question--ru {
+    font-size: 16.5px;
+    line-height: 1.46;
+  }
+
+  .turns {
+    margin-top: 10px;
+  }
+
+  .turns__label {
+    font-size: 6.5px;
+  }
+
+  .turn {
+    font-size: 7px;
+    padding: 2px 5px;
+  }
+
+  .basis {
+    gap: 5px;
+    font-size: 7.8px;
+  }
+
+  .basis__label {
+    font-size: 5.4px;
+  }
+
+  .perf {
+    margin: 15px 0 16px;
+  }
+
+  .hints__title {
+    font-size: 16px;
+  }
+
+  .hints__title em {
+    font-size: .74em;
+  }
+
+  .hints__note {
+    display: none;
+  }
+
+  .scratch__text {
+    padding: 10px 12px;
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+
+  .hint-lang {
+    gap: 6px;
+  }
+
+  .hint-lang + .hint-lang {
+    margin-top: 5px;
+    padding-top: 5px;
+  }
+
+  .hint-lang__tag {
+    font-size: 5.5px;
+  }
+
+  .face__footer {
+    gap: 8px;
+    padding: 11px 16px 13px;
+  }
+
+  .face__footer .btn {
+    min-height: 42px;
+    padding: 0 13px;
+    font-size: 8.5px;
+    letter-spacing: .1em;
+    flex: 1;
+    white-space: nowrap;
+  }
+
+  .face__footer .btn--ghost {
+    flex: 0 1 auto;
+  }
+
+  .face__hint {
+    display: none;
+  }
+
+  .answer-kicker {
+    font-size: 6.8px;
+    letter-spacing: .12em;
+    line-height: 1.5;
+  }
+
+  .answer-kicker span {
+    display: inline;
+  }
+
+  .answer-title {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .answer-prose {
+    gap: 12px;
+  }
+
+  .answer-block + .answer-block {
+    padding-top: 12px;
+  }
+
+  .answer-text {
+    font-size: 12.6px;
+    line-height: 1.6;
+  }
+
+  .answer-source {
+    margin-top: 14px;
+    padding: 10px 12px;
+  }
+
+  .answer-source p {
+    font-size: 8.5px;
+  }
+
+  .guide__bank-title {
+    font-size: 13.5px;
+  }
+
+  .guide__bank-source,
+  .guide__bank-note,
+  .guide__policy {
+    font-size: 9.5px;
+  }
+
+  .card-signature {
+    gap: 7px;
+    padding-top: 18px;
+    min-height: 34px;
+  }
+
+  .card-signature__seal {
+    width: 24px;
+    height: 24px;
+  }
+
+  .card-signature__lockup b {
+    font-size: 11.5px;
+  }
+
+  .card-signature__meta {
+    font-size: 5.2px;
+  }
+
+  .guide__inner {
+    padding: 28px 22px 24px;
+  }
+
+  .guide__close {
+    top: 12px;
+    right: 12px;
+  }
+
+  .guide__steps li {
+    padding-left: 32px;
+    font-size: 12.5px;
+  }
+
+  .guide__steps li::before {
+    font-size: 19px;
+  }
+
+  .toast {
+    bottom: 18px;
+    font-size: 9.5px;
+    padding: 10px 15px;
+  }
+}
+
+@media (max-width: 380px) {
+  .masthead__title {
+    font-size: 30px;
+  }
+
+  .machine-stage {
+    --mw: 74vw;
+  }
+
+  .face__footer .btn--ghost {
+    padding: 0 10px;
+  }
+}
+
+@media (max-height: 730px) and (min-width: 721px) {
+  .page {
+    padding-top: 12px;
+    padding-bottom: 10px;
+  }
+
+  .masthead {
+    margin-top: 4px;
+  }
+
+  .masthead__eyebrow {
+    margin-bottom: 8px;
+  }
+
+  .masthead__title {
+    font-size: clamp(34px, 4.4vw, 52px);
+  }
+
+  .masthead__sub {
+    margin-top: 8px;
+  }
+
+  .machine-stage {
+    --mw: clamp(270px, 23vw, 320px);
+    margin-top: 10px;
+  }
+
+  .machine-caption {
+    margin-top: 14px;
+  }
+
+  .footer {
+    display: none;
+  }
+
+  .card-shell {
+    height: calc(100svh - 28px);
+  }
+
+  .overlay {
+    padding: 14px;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .icon-btn[data-tip]::after {
+    display: none;
+  }
+
+  .lever:hover .lever__arm {
+    transform: translateX(-50%) rotate(0deg);
+  }
+
+  .lever__hint {
+    opacity: .65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .scene__motes,
+  .confetti {
+    display: none;
+  }
+
+  .lever__hint {
+    animation: none;
+    opacity: .7;
+  }
+
+  .lever__glint {
+    animation: none;
+  }
+
+  .overlay {
+    perspective: none;
+  }
+
+  .card-flip {
+    transition: none;
+  }
+
+  .answer-block,
+  .answer-source {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

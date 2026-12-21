@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050f0b">
+<title>The Requirements Draw — EquipLend Bilingual Question Machine</title>
+<meta name="description" content="A cinematic slot-machine deck for the EquipLend Software Requirements defence. 40 bilingual English/Russian questions with scratch-off hints and model answers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237c0713'/%3E%3Crect x='18' y='10' width='28' height='44' rx='4' fill='%23f3e8d3'/%3E%3Cpath d='M24 22h16M24 30h16M24 38h10' stroke='%237c0713' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+/*__FONTS__*/
+/*__STYLES__*/
+</style>
+</head>
+<body>
+<a class="skip-link" href="#machineEl">Skip to the question machine</a>
+
+<div class="scene" aria-hidden="true">
+  <div class="scene__curtain scene__curtain--left"></div>
+  <div class="scene__curtain scene__curtain--right"></div>
+  <div class="scene__glow"></div>
+  <div class="scene__floor"></div>
+  <div class="scene__grain"></div>
+  <div class="scene__motes" id="motes"></div>
+</div>
+
+<div class="page">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand__crest" aria-hidden="true"><span>A</span></span>
+      <div class="brand__text">
+        <span class="brand__eyebrow">Astana IT University</span>
+        <span class="brand__name">Software Architecture · APO 3215</span>
+      </div>
+    </div>
+    <div class="topbar__actions">
+      <button class="icon-btn" id="soundButton" type="button" aria-pressed="true" aria-label="Turn sound off" data-tip="Sound">
+        <svg class="icon icon--on" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sound-on"></use></svg>
+        <svg class="icon icon--off" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sound-off"></use></svg>
+      </button>
+      <button class="icon-btn" id="guideButton" type="button" aria-label="How the machine works" data-tip="Field guide">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"></use></svg>
+      </button>
+      <button class="icon-btn icon-btn--reset" id="resetButton" type="button" aria-label="Reset the deck" data-tip="Reset deck">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-reset"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <header class="masthead">
+      <p class="masthead__eyebrow"><span class="rule" aria-hidden="true"></span>EquipLend · Assignment 1<span class="rule" aria-hidden="true"></span></p>
+      <h1 class="masthead__title">The Requirements <em>Draw</em></h1>
+      <p class="masthead__sub">Bilingual defence deck · English / Русский · 40 questions</p>
+    </header>
+
+    <section class="machine-stage" aria-label="Question machine">
+      <div class="machine" id="machineEl">
+        <div class="cabinet">
+          <div class="cabinet__gleam" aria-hidden="true"></div>
+
+          <div class="marquee" aria-hidden="true">
+            <span class="marquee__brand">EquipLend</span>
+            <span class="marquee__title">House of Why</span>
+            <span class="marquee__rule"><i></i>SRS · Nº 01<i></i></span>
+          </div>
+
+          <div class="window" role="img" id="reelWindow" aria-label="Three reels showing the code of the drawn card">
+            <div class="window__bezel">
+              <div class="window__inner">
+                <div class="reels" id="reels">
+                  <div class="reel" data-reel="0"><div class="reel__strip"></div><div class="reel__shade" aria-hidden="true"></div></div>
+                  <div class="reel" data-reel="1"><div class="reel__strip"></div><div class="reel__shade" aria-hidden="true"></div></div>
+                  <div class="reel" data-reel="2"><div class="reel__strip"></div><div class="reel__shade" aria-hidden="true"></div></div>
+                </div>
+                <div class="payline" aria-hidden="true"><span></span><i></i><span></span></div>
+                <div class="window__glass" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="console">
+            <div class="console__keys" id="consoleKeys" aria-hidden="true">
+              <span class="key"></span><span class="key"></span><span class="key"></span><span class="key"></span>
+            </div>
+            <span class="console__knob" aria-hidden="true"></span>
+            <button class="jewel" id="jewelButton" type="button" aria-label="Draw a question card">
+              <span class="jewel__dome" aria-hidden="true"><span class="jewel__shine"></span></span>
+              <span class="jewel__ring" aria-hidden="true"></span>
+              <span class="jewel__label" aria-hidden="true">Draw</span>
+            </button>
+          </div>
+
+          <div class="lowercab">
+            <div class="lowercab__frame">
+              <div class="lowercab__plate" id="deckPlate">Question deck · 40 cards</div>
+              <div class="dispenser" id="dispenser">
+                <div class="dispenser__mouth">
+                  <div class="dispenser__lip" aria-hidden="true"></div>
+                  <div class="dispenser__card" id="slotCard" aria-hidden="true"></div>
+                </div>
+                <span class="dispenser__label" aria-hidden="true">Take a card</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="lever" id="lever" type="button" aria-label="Pull the lever to draw a question card">
+          <span class="lever__mount" aria-hidden="true"></span>
+          <span class="lever__arm" aria-hidden="true">
+            <span class="lever__shaft"></span>
+            <span class="lever__ball"><span class="lever__glint"></span></span>
+          </span>
+          <span class="lever__hint" aria-hidden="true">Pull</span>
+        </button>
+        <div class="machine__shadow" aria-hidden="true"></div>
+      </div>
+
+      <div class="machine-caption">
+        <p class="machine-caption__prompt" id="prompt"><span class="pulse" aria-hidden="true"></span><span id="promptText">Pull the lever or press the jewel</span></p>
+        <div class="deck">
+          <span class="deck__label">Drawn</span>
+          <div class="deck__track" aria-hidden="true"><i id="deckBar"></i></div>
+          <span class="deck__count"><b id="deckCount">0</b> / <span id="deckTotal">40</span></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="footer__left">Requirements engineering · EquipLend case</span>
+    <span class="footer__keys"><kbd>Space</kbd> draw <span>·</span> <kbd>Esc</kbd> close <span>·</span> <kbd>Enter</kbd> reveal foil</span>
+    <span class="footer__touch">Tap the jewel · scratch the foil · flip for the answer</span>
+    <span class="footer__right">Built for the individual defence</span>
+  </footer>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="cardQuestionEn" aria-hidden="true" inert>
+  <div class="overlay__backdrop" id="overlayBackdrop"></div>
+  <button class="overlay__close" id="closeButton" type="button" aria-label="Close the card">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"></use></svg>
+  </button>
+
+  <div class="card-shell" id="cardShell" tabindex="-1">
+    <div class="card-flip" id="cardFlip">
+      <article class="face face--front" id="faceFront" aria-labelledby="cardQuestionEn">
+        <div class="face__frame" aria-hidden="true"></div>
+        <div class="face__scroll" id="frontScroll">
+          <header class="card-head">
+            <div class="card-meta">
+              <span class="badge" id="cardBadge">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users" id="cardBadgeIcon"></use></svg>
+                <span id="cardBadgeText">Scope &amp; stakeholders</span>
+              </span>
+              <span class="card-serial" id="cardSerial">Q01</span>
+            </div>
+            <div class="card-subline">
+              <span class="card-theme" id="cardTheme" lang="ru">Границы и стейкхолдеры</span>
+              <span class="bilingual-tag" id="bilingualTag" aria-label="Bilingual card: English and Russian">
+                <span lang="en">EN</span><i aria-hidden="true"></i><span lang="ru">RU</span>
+              </span>
+            </div>
+            <div class="question-block">
+              <div class="question-lang" lang="en">
+                <span class="lang-label">EN</span>
+                <h2 class="question" id="cardQuestionEn"></h2>
+              </div>
+              <div class="question-lang question-lang--ru" lang="ru">
+                <span class="lang-label">RU</span>
+                <p class="question question--ru" id="cardQuestionRu"></p>
+              </div>
+            </div>
+            <div class="turns" id="cardTurns" aria-label="Source turns"></div>
+            <p class="basis" id="cardBasis"><span class="basis__label">Source / Основа</span><span id="cardBasisText"></span></p>
+          </header>
+
+          <div class="perf" aria-hidden="true"><span>✦</span></div>
+
+          <section class="hints" aria-labelledby="hintsTitle">
+            <div class="hints__head">
+              <span class="hints__title" id="hintsTitle">Need a nudge? <em lang="ru">/ Нужна подсказка?</em></span>
+              <span class="hints__note">Scratch the foil <span lang="ru">/ Потрите фольгу</span> — <kbd>Enter</kbd></span>
+            </div>
+            <div class="scratch" data-hint="0">
+              <div class="scratch__text" id="hintText0"></div>
+              <canvas class="scratch__canvas" tabindex="0" role="button" aria-label="Scratch or press Enter to reveal hint one in English and Russian"></canvas>
+              <span class="scratch__tag" aria-hidden="true">Hint I</span>
+            </div>
+            <div class="scratch" data-hint="1">
+              <div class="scratch__text" id="hintText1"></div>
+              <canvas class="scratch__canvas" tabindex="0" role="button" aria-label="Scratch or press Enter to reveal hint two in English and Russian"></canvas>
+              <span class="scratch__tag" aria-hidden="true">Hint II</span>
+            </div>
+          </section>
+
+          <div class="card-signature" aria-hidden="true">
+            <span class="card-signature__seal"><svg class="icon" viewBox="0 0 24 24"><use href="#i-spark"></use></svg></span>
+            <span class="card-signature__lockup"><b>House of Why</b><small>EquipLend · first release</small></span>
+            <span class="card-signature__rule"></span>
+            <span class="card-signature__meta">SRS · Nº 01</span>
+          </div>
+        </div>
+
+        <footer class="face__footer">
+          <button class="btn btn--primary" id="flipButton" type="button">
+            <span>Reveal answer</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </button>
+          <button class="btn btn--ghost" id="nextFront" type="button">Draw another</button>
+          <span class="face__hint" aria-hidden="true">Answer on the other side</span>
+        </footer>
+      </article>
+
+      <article class="face face--back" id="faceBack" aria-labelledby="answerTitle" aria-hidden="true" inert>
+        <div class="face__frame" aria-hidden="true"></div>
+        <div class="face__scroll" id="backScroll">
+          <header class="card-head card-head--answer">
+            <div class="card-meta">
+              <span class="badge badge--answer">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"></use></svg>
+                <span id="answerBadgeText">Model answer</span>
+              </span>
+              <span class="card-serial" id="answerSerial"></span>
+            </div>
+            <p class="answer-kicker">What a strong defence covers <span lang="ru">/ Что покрывает сильный ответ</span></p>
+            <h2 class="answer-title" id="answerTitle"></h2>
+          </header>
+
+          <div class="perf" aria-hidden="true"><span>✦</span></div>
+
+          <div class="answer-prose">
+            <section class="answer-block" lang="en">
+              <span class="lang-label">EN</span>
+              <p class="answer-text" id="answerEn"></p>
+            </section>
+            <section class="answer-block answer-block--ru" lang="ru">
+              <span class="lang-label">RU</span>
+              <p class="answer-text answer-text--ru" id="answerRu"></p>
+            </section>
+          </div>
+
+          <div class="answer-source">
+            <span class="answer-source__label">Source / Основа</span>
+            <p id="answerSourceText"></p>
+          </div>
+
+          <div class="card-signature card-signature--answer" aria-hidden="true">
+            <span class="card-signature__seal"><svg class="icon" viewBox="0 0 24 24"><use href="#i-spark"></use></svg></span>
+            <span class="card-signature__lockup"><b>House of Why</b><small>EquipLend · bilingual edition</small></span>
+            <span class="card-signature__rule"></span>
+            <span class="card-signature__meta">Model · Ответ</span>
+          </div>
+        </div>
+
+        <footer class="face__footer face__footer--answer">
+          <button class="btn btn--primary" id="nextBack" type="button">
+            <span>Draw another card</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </button>
+          <button class="btn btn--ghost" id="flipBack" type="button">Back to question</button>
+          <span class="face__hint" id="answerFooterNote">Sources: <b id="answerTurns"></b></span>
+        </footer>
+      </article>
+    </div>
+  </div>
+</div>
+
+<canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+
+<dialog class="guide" id="guide" aria-labelledby="guideTitle">
+  <div class="guide__inner">
+    <button class="guide__close" id="guideClose" type="button" aria-label="Close the field guide">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"></use></svg>
+    </button>
+    <p class="guide__eyebrow">Field guide · Полевой гид</p>
+    <h2 id="guideTitle">House of Why</h2>
+    <p class="guide__lede">A bilingual card machine for the EquipLend defence. Every question, hint and model answer comes from the 40-card bank in English and Russian; you supply the thinking.</p>
+    <ol class="guide__steps">
+      <li><b>Pull</b> the lever or press the red jewel. The reels lock to the Q-number of the card you drew.</li>
+      <li><b>Read</b> the English and Russian question aloud. Name the transcript turns before you reach for help.</li>
+      <li><b>Scratch</b> a foil strip only when you are stuck. Each hint is shown in both languages; there are two hints.</li>
+      <li><b>Flip</b> for the model answer in English and Russian. Q31–Q40 are hypothetical change requests.</li>
+    </ol>
+    <div class="guide__shortcuts">
+      <span><kbd>Space</kbd> draw</span>
+      <span><kbd>Esc</kbd> close</span>
+      <span><kbd>Enter</kbd> reveal foil</span>
+    </div>
+    <div class="guide__bank">
+      <p class="guide__bank-kicker">The bank · Банк вопросов</p>
+      <p class="guide__bank-title" id="guideBankTitle"></p>
+      <p class="guide__bank-source" id="guideBankSource"></p>
+      <p class="guide__bank-note" id="guideBankNote"></p>
+    </div>
+    <p class="guide__policy">Progress is stored in this browser. For rehearsal and classroom questioning — the official defence permits only your submitted PDF unless the instructor directs otherwise.</p>
+    <button class="btn btn--primary guide__cta" id="guideCta" type="button">Back to the machine</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr-only" id="live" aria-live="polite"></div>
+
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.1"/><path d="M3.5 19.2c0-3.1 2.5-5.2 5.5-5.2s5.5 2.1 5.5 5.2"/><path d="M16 5.4a3.1 3.1 0 0 1 0 5.7"/><path d="M17.4 14.4c1.9.4 3.2 1.9 3.2 4.1"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1.2 1.2L7.5 4.9M4 12l1.2 1.2L7.5 10.9M4 18l1.2 1.2L7.5 16.9"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 17a8.5 8.5 0 1 1 16 0"/><path d="M12 17l4.2-5.2"/><circle cx="12" cy="17" r="1.4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.4 21 19.5H3L12 3.4Z"/><path d="M12 9.2v4.6"/><circle cx="12" cy="16.8" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M8 20h8"/><path d="M4.5 7.5h15"/><path d="M6.5 7.5 3.5 14a3.1 3.1 0 0 0 6 0l-3-6.5ZM17.5 7.5l-3 6.5a3.1 3.1 0 0 0 6 0l-3-6.5Z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11.2A8.2 8.2 0 0 0 5.9 6.3L3.5 8.7"/><path d="M3.5 4.5v4.2h4.2"/><path d="M4 12.8a8.2 8.2 0 0 0 14.1 4.9l2.4-2.4"/><path d="M20.5 19.5v-4.2h-4.2"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 19 5.8v5.4c0 4.3-2.8 7.6-7 9.8-4.2-2.2-7-5.5-7-9.8V5.8L12 3Z"/><path d="m8.7 11.8 2.2 2.2 4.4-4.6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.8c.6 5.2 3.4 8 8.5 8.6-5.1.6-7.9 3.4-8.5 8.6-.6-5.2-3.4-8-8.5-8.6 5.1-.6 7.9-3.4 8.5-8.6Z"/></symbol>
+  <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M9.7 9.3a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1.2 1-1.2 2v.4"/><circle cx="12" cy="16.9" r=".95" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-sound-on" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4v-5Z"/><path d="M15.4 9.1a4 4 0 0 1 0 5.8M18 6.7a7.5 7.5 0 0 1 0 10.6"/></symbol>
+  <symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4v-5Z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M12 10.8v5.4"/><circle cx="12" cy="7.7" r=".95" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 5.5v4.2h4.2"/><path d="M4.6 9.6a8.3 8.3 0 1 1-.2 3.3"/><path d="M12 8.3v4.2l2.6 1.6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15"/><path d="m14 6.8 5.2 5.2-5.2 5.2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
+
+<script>
+/*__QUESTIONS__*/
+</script>
+<script>
+/*__APP__*/
+</script>
+</body>
+</html>
