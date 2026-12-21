@@ -10,7 +10,8 @@
     "validate": "node scripts/validate-questions.mjs",
     "export": "node scripts/export-bank.mjs",
     "test": "node tests/verify.mjs",
-    "serve": "python3 scripts/serve.py"
+    "serve": "python3 scripts/serve.py",
+    "measure": "node scripts/measure-animation.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.66.1"
